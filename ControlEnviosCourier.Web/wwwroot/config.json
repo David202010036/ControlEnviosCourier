@@ -1,0 +1,4 @@
+{
+  "apiHttp": "http://localhost:5162",
+  "apiHttps": "https://localhost:7162"
+}

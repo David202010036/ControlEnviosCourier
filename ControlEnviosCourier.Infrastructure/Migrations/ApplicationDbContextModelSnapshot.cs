@@ -104,7 +104,8 @@ namespace ControlEnviosCourier.Infrastructure.Migrations
 
                     b.HasIndex("EstadoEnvioId");
 
-                    b.HasIndex("PaqueteId");
+                    b.HasIndex("PaqueteId")
+                        .IsUnique();
 
                     b.ToTable("Envios", null, t =>
                         {

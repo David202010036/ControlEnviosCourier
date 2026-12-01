@@ -1,3 +1,4 @@
+using ControlEnviosCourier.Application.Contract;
 using ControlEnviosCourier.Application.Models;
 using ControlEnviosCourier.Application.Services;
 using Microsoft.AspNetCore.Mvc;
@@ -26,12 +27,28 @@ builder.Services.AddScoped<PaqueteRepository>();
 builder.Services.AddScoped<GenericRepository<Envio>>();
 builder.Services.AddScoped<GenericRepository<EstadoEnvio>>();
 
-builder.Services.AddScoped<ClienteService>();
-builder.Services.AddScoped<PaqueteService>();
-builder.Services.AddScoped<EstadoEnvioService>();
-builder.Services.AddScoped<EnvioService>();
+builder.Services.AddScoped<IClienteService, ClienteService>();
+builder.Services.AddScoped<IPaqueteService, PaqueteService>();
+builder.Services.AddScoped<IEstadoEnvioService, EstadoEnvioService>();
+builder.Services.AddScoped<IEnvioService, EnvioService>();
+
+builder.Services.AddCors(options => options.AddPolicy("Frontend", policy =>
+    policy.WithOrigins(builder.Configuration.GetSection("FrontendOrigins").Get<string[]>() ?? Array.Empty<string>())
+        .AllowAnyHeader().AllowAnyMethod()));
 
 var app = builder.Build();
+app.Use(async (context, next) =>
+{
+    try { await next(); }
+    catch (DbUpdateException ex)
+    {
+        app.Logger.LogWarning(ex, "No se pudo guardar el registro.");
+        context.Response.StatusCode = 409;
+        await context.Response.WriteAsJsonAsync(ServiceResult<object>.ErrorResponse(
+            "El registro está relacionado con otros datos o contiene un valor duplicado.", 409));
+    }
+});
+app.UseCors("Frontend");
 
 if (app.Environment.IsDevelopment())
 {
@@ -39,7 +56,6 @@ if (app.Environment.IsDevelopment())
     app.UseSwaggerUI();
 }
 
-app.UseHttpsRedirection();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();

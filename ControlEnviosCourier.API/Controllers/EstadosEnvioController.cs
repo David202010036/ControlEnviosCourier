@@ -1,6 +1,6 @@
 using ControlEnviosCourier.Application.Dtos;
 using ControlEnviosCourier.Application.Models;
-using ControlEnviosCourier.Application.Services;
+using ControlEnviosCourier.Application.Contract;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ControlEnviosCourier.API.Controllers
@@ -9,9 +9,9 @@ namespace ControlEnviosCourier.API.Controllers
     [Route("api/[controller]")]
     public class EstadosEnvioController : ControllerBase
     {
-        private readonly EstadoEnvioService service;
+        private readonly IEstadoEnvioService service;
 
-        public EstadosEnvioController(EstadoEnvioService service)
+        public EstadosEnvioController(IEstadoEnvioService service)
         {
             this.service = service;
         }

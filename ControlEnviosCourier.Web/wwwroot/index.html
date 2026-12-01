@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Ruta Clara | Gestión de envíos</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Saltar al contenido</a>
+    <aside>
+      <a class="brand" href="#inicio"
+        ><svg viewBox="0 0 40 40" aria-hidden="true">
+          <path
+            d="M5 12 20 4l15 8v17l-15 8-15-8Z M5 12l15 8 15-8M20 20v17M12 8l15 8"
+          /></svg
+        ><span>Ruta Clara<small>GESTIÓN DE ENVÍOS</small></span></a
+      >
+      <nav aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a><a href="#envios">Envíos</a
+        ><a href="#paquetes">Paquetes</a><a href="#clientes">Clientes</a
+        ><a href="#estados">Estados</a><a href="#seguimiento">Seguimiento</a>
+      </nav>
+      <div class="aside-note">Cada entrega,<br />un camino claro.</div>
+    </aside>
+    <div class="workspace">
+      <header>
+        <div>
+          <span class="eyebrow">PANEL DE OPERACIONES</span>
+          <p>Control de envíos para courier</p>
+        </div>
+        <button id="refresh" class="secondary">Actualizar datos</button>
+      </header>
+      <main id="main" tabindex="-1">
+        <div id="notice" role="status" aria-live="polite" hidden></div>
+        <div class="page-heading">
+          <div>
+            <span id="section-label" class="eyebrow">VISTA GENERAL</span>
+            <h1 id="title">Inicio</h1>
+            <p id="subtitle">Clientes, paquetes y entregas en un solo lugar.</p>
+          </div>
+          <button id="create">Nuevo envío</button>
+        </div>
+        <section id="content" aria-label="Contenido"></section>
+        <p id="updated" class="updated"></p>
+      </main>
+      <footer>Ruta Clara · Gestión de courier</footer>
+    </div>
+    <dialog id="editor">
+      <form id="edit-form">
+        <div class="dialog-heading">
+          <h2 id="dialog-title"></h2>
+          <button
+            type="button"
+            id="close-editor"
+            class="icon-button"
+            aria-label="Cerrar formulario"
+          >
+            ×
+          </button>
+        </div>
+        <p class="muted">Los campos con * son obligatorios.</p>
+        <div id="fields" class="form-grid"></div>
+        <p id="form-error" class="error" role="alert" hidden></p>
+        <div class="dialog-actions">
+          <button type="button" id="cancel" class="secondary">Cancelar</button
+          ><button type="submit" id="save">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="confirmation">
+      <h2>Eliminar registro</h2>
+      <p id="delete-text"></p>
+      <p id="delete-error" class="error" role="alert" hidden></p>
+      <div class="dialog-actions">
+        <button id="cancel-delete" class="secondary">Cancelar</button
+        ><button id="confirm-delete" class="danger">Eliminar</button>
+      </div>
+    </dialog>
+  </body>
+</html>

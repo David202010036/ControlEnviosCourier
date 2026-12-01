@@ -4,6 +4,8 @@ namespace ControlEnviosCourier.Domain.Entities
 {
     public class Envio : BaseEntity
     {
+        public override string ObtenerReferencia() => CodigoSeguimiento;
+
         public string CodigoSeguimiento { get; set; } = string.Empty;
         public int PaqueteId { get; set; }
         public int EstadoEnvioId { get; set; }

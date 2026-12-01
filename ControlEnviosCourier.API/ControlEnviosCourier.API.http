@@ -1,1 +1,8 @@
-@ControlEnviosCourier.API_HostAddress = http://localhost:5069
+@ControlEnviosCourier.API_HostAddress = http://localhost:5162
+
+GET {{ControlEnviosCourier.API_HostAddress}}/api/Clientes
+Accept: application/json
+
+###
+GET {{ControlEnviosCourier.API_HostAddress}}/api/Envios/cotizacion?peso=2&recargo=50
+Accept: application/json

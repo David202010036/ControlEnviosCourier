@@ -1,3 +1,4 @@
+using ControlEnviosCourier.Application.Contract;
 using ControlEnviosCourier.Infrastructure.Repositories;
 using ControlEnviosCourier.Domain.Entities;
 using ControlEnviosCourier.Application.Dtos;
@@ -7,7 +8,7 @@ using ControlEnviosCourier.Application.Models;
 namespace ControlEnviosCourier.Application.Services
 {
 
-    public class PaqueteService
+    public class PaqueteService : IPaqueteService
     {
         private readonly PaqueteRepository repository;
 
@@ -58,14 +59,14 @@ namespace ControlEnviosCourier.Application.Services
         public ServiceResult<PaqueteDto> ActualizarPaquete(
             int id, GuardarPaqueteDto datos)
         {
-            var error = Validar(datos);
-            if (error != null)
-                return ServiceResult<PaqueteDto>.ErrorResponse(error);
-
             var paquete = repository.GetById(id);
 
             if (paquete == null)
                 return ServiceResult<PaqueteDto>.ErrorResponse("Paquete no encontrado.", 404);
+
+            var error = Validar(datos);
+            if (error != null)
+                return ServiceResult<PaqueteDto>.ErrorResponse(error);
 
             if (!repository.ExisteCliente(datos.ClienteId))
                 return ServiceResult<PaqueteDto>.ErrorResponse("El cliente indicado no existe.");
@@ -98,7 +99,7 @@ namespace ControlEnviosCourier.Application.Services
         {
             return new PaqueteDto
             {
-                Id = paquete.Id,
+                Id = paquete.Id, Referencia = paquete.ObtenerReferencia(),
                 Descripcion = paquete.Descripcion,
                 Peso = paquete.Peso,
                 FechaRegistro = DateTime.SpecifyKind(paquete.FechaRegistro, DateTimeKind.Unspecified),
@@ -110,7 +111,10 @@ namespace ControlEnviosCourier.Application.Services
             if (datos == null) return "Debe indicar los datos del registro.";
             var errores = new List<ValidationResult>();
             if (Validator.TryValidateObject(datos, new ValidationContext(datos), errores, true))
+            {
+                datos.Descripcion = datos.Descripcion.Trim();
                 return null;
+            }
             return string.Join(" ", errores.Select(e => e.ErrorMessage));
         }
     }

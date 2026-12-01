@@ -48,6 +48,7 @@ namespace ControlEnviosCourier.Infrastructure.Context
             });
             envio.Property(e => e.CodigoSeguimiento).HasMaxLength(50);
             envio.HasIndex(e => e.CodigoSeguimiento).IsUnique();
+            envio.HasIndex(e => e.PaqueteId).IsUnique();
             envio.Property(e => e.Tarifa).HasPrecision(10, 2);
             envio.HasOne(e => e.Paquete).WithMany()
                 .HasForeignKey(e => e.PaqueteId).OnDelete(DeleteBehavior.NoAction);

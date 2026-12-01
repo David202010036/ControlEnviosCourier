@@ -1,3 +1,4 @@
+using ControlEnviosCourier.Application.Contract;
 using ControlEnviosCourier.Application.Dtos;
 using ControlEnviosCourier.Domain.Entities;
 using ControlEnviosCourier.Infrastructure.Repositories;
@@ -7,7 +8,7 @@ using ControlEnviosCourier.Application.Models;
 namespace ControlEnviosCourier.Application.Services
 {
 
-    public class EstadoEnvioService
+    public class EstadoEnvioService : IEstadoEnvioService
     {
         private readonly GenericRepository<EstadoEnvio> repository;
         private readonly GenericRepository<Envio> envios;
@@ -45,12 +46,12 @@ namespace ControlEnviosCourier.Application.Services
 
         public ServiceResult<EstadoEnvioDto> ActualizarEstado(int id, GuardarEstadoEnvioDto datos)
         {
+            var estado = repository.GetById(id);
+            if (estado == null) return ServiceResult<EstadoEnvioDto>.ErrorResponse("Estado no encontrado.", 404);
+
             var error = Validar(datos);
             if (error != null)
                 return ServiceResult<EstadoEnvioDto>.ErrorResponse(error);
-
-            var estado = repository.GetById(id);
-            if (estado == null) return ServiceResult<EstadoEnvioDto>.ErrorResponse("Estado no encontrado.", 404);
             if (repository.Any(e => e.Nombre == datos.Nombre && e.Id != id))
                 return ServiceResult<EstadoEnvioDto>.ErrorResponse("Ya existe otro estado con ese nombre.", 409);
             estado.Nombre = datos.Nombre;
@@ -70,14 +71,17 @@ namespace ControlEnviosCourier.Application.Services
 
         private static EstadoEnvioDto ConvertirDto(EstadoEnvio estado)
         {
-            return new EstadoEnvioDto { Id = estado.Id, Nombre = estado.Nombre };
+            return new EstadoEnvioDto { Id = estado.Id, Referencia = estado.ObtenerReferencia(), Nombre = estado.Nombre };
         }
         private static string? Validar(GuardarEstadoEnvioDto datos)
         {
             if (datos == null) return "Debe indicar los datos del registro.";
             var errores = new List<ValidationResult>();
             if (Validator.TryValidateObject(datos, new ValidationContext(datos), errores, true))
+            {
+                datos.Nombre = datos.Nombre.Trim();
                 return null;
+            }
             return string.Join(" ", errores.Select(e => e.ErrorMessage));
         }
     }

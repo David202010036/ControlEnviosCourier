@@ -1,6 +1,6 @@
-CREATE DATABASE ControlEnviosCourierPractica4;
+CREATE DATABASE ControlEnviosCourierFinal;
 
-USE ControlEnviosCourierPractica4;
+USE ControlEnviosCourierFinal;
 
 CREATE TABLE Clientes
 (
@@ -33,7 +33,7 @@ CREATE TABLE Envios
 (
     Id INT IDENTITY(1,1) PRIMARY KEY,
     CodigoSeguimiento NVARCHAR(50) NOT NULL UNIQUE,
-    PaqueteId INT NOT NULL,
+    PaqueteId INT NOT NULL UNIQUE,
     EstadoEnvioId INT NOT NULL,
     Tarifa DECIMAL(10,2) NOT NULL CHECK (Tarifa >= 0),
     FechaEnvio DATETIME2 NOT NULL,

@@ -1,6 +1,6 @@
 using ControlEnviosCourier.Application.Dtos;
 using ControlEnviosCourier.Application.Models;
-using ControlEnviosCourier.Application.Services;
+using ControlEnviosCourier.Application.Contract;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ControlEnviosCourier.API.Controllers
@@ -9,9 +9,9 @@ namespace ControlEnviosCourier.API.Controllers
     [Route("api/[controller]")]
     public class PaquetesController : ControllerBase
     {
-        private readonly PaqueteService service;
+        private readonly IPaqueteService service;
 
-        public PaquetesController(PaqueteService service)
+        public PaquetesController(IPaqueteService service)
         {
             this.service = service;
         }

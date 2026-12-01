@@ -1,0 +1,29 @@
+RUTA CLARA - GUÍA PARA LA PRESENTACIÓN
+
+Antes de grabar
+Iniciar la API y la interfaz web. Utilizar datos ficticios y comprobar el audio.
+Mantener el rostro visible durante la exposición y la demostración.
+
+Presentación comercial (aproximadamente 4 a 5 minutos)
+1. Presentar Ruta Clara y explicar el problema que resuelve.
+2. Explicar misión, visión y valores de la empresa ficticia.
+3. Mostrar el flujo cliente, paquete, envío y entrega.
+4. Mencionar las funciones principales y la separación entre frontend y API.
+5. Explicar brevemente las clases, los constructores, la abstracción y las sobrecargas.
+6. Presentar el precio propuesto y aclarar los supuestos del ejemplo de retorno.
+
+Demostración (aproximadamente 3 a 4 minutos)
+1. Registrar un cliente con nombre, apellido, cédula, teléfono, correo y dirección.
+2. Registrar un paquete de 2 kg asociado a ese cliente.
+3. Crear el envío: elegir paquete y estado, colocar un recargo de RD$50 y calcular la tarifa de RD$300.
+4. Guardar el envío y consultar su código de seguimiento.
+5. Editar el envío, elegir Entregado e indicar una fecha posterior o igual a la del envío.
+6. Volver a consultar el seguimiento para mostrar el cambio de estado.
+7. Mostrar una validación y explicar que no se pueden eliminar registros relacionados.
+8. Cerrar y volver a iniciar la API para comprobar que los datos se conservan.
+
+Al terminar
+Subir el video con acceso público o mediante enlace sin inicio de sesión.
+Revisar el enlace en una ventana privada antes de entregarlo.
+Copiar los requerimientos y los enlaces en un nuevo tema del foro de entrega.
+La duración es orientativa; priorizar una explicación clara y una demostración funcional.

@@ -1,3 +1,4 @@
+using ControlEnviosCourier.Application.Contract;
 using ControlEnviosCourier.Infrastructure.Repositories;
 using ControlEnviosCourier.Domain.Entities;
 using ControlEnviosCourier.Application.Dtos;
@@ -7,7 +8,7 @@ using ControlEnviosCourier.Application.Models;
 namespace ControlEnviosCourier.Application.Services
 {
 
-    public class ClienteService
+    public class ClienteService : IClienteService
     {
         private readonly ClienteRepository repository;
 
@@ -42,10 +43,8 @@ namespace ControlEnviosCourier.Application.Services
             if (repository.ExisteCedula(datos.Cedula))
                 return ServiceResult<ClienteDto>.ErrorResponse("Ya existe un cliente con esa cédula.", 409);
 
-            var cliente = new Cliente
+            var cliente = new Cliente(datos.Nombre, datos.Apellido)
             {
-                Nombre = datos.Nombre,
-                Apellido = datos.Apellido,
                 Cedula = datos.Cedula,
                 Telefono = datos.Telefono,
                 Correo = datos.Correo,
@@ -60,14 +59,14 @@ namespace ControlEnviosCourier.Application.Services
         public ServiceResult<ClienteDto> ActualizarCliente(
             int id, GuardarClienteDto datos)
         {
-            var error = Validar(datos);
-            if (error != null)
-                return ServiceResult<ClienteDto>.ErrorResponse(error);
-
             var cliente = repository.GetById(id);
 
             if (cliente == null)
                 return ServiceResult<ClienteDto>.ErrorResponse("Cliente no encontrado.", 404);
+
+            var error = Validar(datos);
+            if (error != null)
+                return ServiceResult<ClienteDto>.ErrorResponse(error);
 
             if (repository.ExisteCedula(datos.Cedula, id))
             {
@@ -107,7 +106,7 @@ namespace ControlEnviosCourier.Application.Services
         {
             return new ClienteDto
             {
-                Id = cliente.Id,
+                Id = cliente.Id, Referencia = cliente.ObtenerReferencia(),
                 Nombre = cliente.Nombre,
                 Apellido = cliente.Apellido,
                 Cedula = cliente.Cedula,
@@ -121,7 +120,15 @@ namespace ControlEnviosCourier.Application.Services
             if (datos == null) return "Debe indicar los datos del registro.";
             var errores = new List<ValidationResult>();
             if (Validator.TryValidateObject(datos, new ValidationContext(datos), errores, true))
+            {
+                datos.Nombre = datos.Nombre.Trim();
+                datos.Apellido = datos.Apellido.Trim();
+                datos.Cedula = datos.Cedula.Trim();
+                datos.Telefono = datos.Telefono.Trim();
+                datos.Correo = datos.Correo.Trim();
+                datos.Direccion = datos.Direccion.Trim();
                 return null;
+            }
             return string.Join(" ", errores.Select(e => e.ErrorMessage));
         }
     }

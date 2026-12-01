@@ -1,26 +1,34 @@
-# Sistema de Control de Envíos para Courier
+# Ruta Clara
+
+Proyecto final de Programación II. Sistema de control de envíos para courier.
 
 **Estudiante:** David Isaac Vásquez Somon
 
-**Materia:** Programación II
-
-**Tarea 4:** Capa de Servicios.
-
-El proyecto permite registrar, consultar, actualizar y eliminar clientes, paquetes, envíos y estados de envío.
+Permite administrar clientes, paquetes, estados y envíos desde una interfaz web. Incluye cotización por peso y consulta por código de seguimiento.
 
 ## Estructura
 
-- **ControlEnviosCourier.API:** controladores y configuración de la conexión.
-- **ControlEnviosCourier.Application:** DTO, servicios y ServiceResult.
-- **ControlEnviosCourier.Domain:** entidades Cliente, Paquete, Envio y EstadoEnvio.
-- **ControlEnviosCourier.Infrastructure:** contexto, migraciones y repositorios.
+- **Web:** interfaz en HTML, CSS y JavaScript.
+- **API:** Controllers y configuración.
+- **Application:** DTO, contratos y servicios.
+- **Domain:** entidades y cálculo de tarifas.
+- **Infrastructure:** contexto y repositorios.
 
-Los servicios validan los datos y realizan las operaciones mediante los repositorios. Los controladores consumen estos servicios.
+La interfaz y la API se ejecutan por separado y se comunican mediante HTTP y JSON. La información se guarda en SQL Server.
 
 ## Ejecución
 
-Abrir ControlEnviosCourier.slnx en Visual Studio. Configurar la conexión a SQL Server en appsettings.json y crear la base ControlEnviosCourierPractica4 desde SSMS con el archivo de la carpeta Database.
+1. Abrir `ControlEnviosCourier.slnx` en Visual Studio con .NET 10 instalado.
+2. En SSMS, ejecutar primero la línea `CREATE DATABASE` de `Database/CrearBaseDeDatos.sql` y después el resto del archivo. Ejecutar `Database/DatosIniciales.sql` para agregar los estados iniciales.
+3. Revisar la conexión a SQL Server en `ControlEnviosCourier.API/appsettings.json`. La configuración utiliza `.\SQLEXPRESS` y la base `ControlEnviosCourierFinal`.
+4. En las propiedades de la solución, seleccionar varios proyectos de inicio: **API** y **Web**, ambos con el perfil **http**.
+5. Ejecutar la solución y abrir [la interfaz](http://localhost:5262). Swagger está en [la API](http://localhost:5162/swagger).
 
-En SSMS, ejecutar primero la línea CREATE DATABASE y después el resto del archivo.
+Si se cambian los puertos, actualizar `ControlEnviosCourier.Web/wwwroot/config.json` y los orígenes permitidos en `ControlEnviosCourier.API/appsettings.json`.
 
-Ejecutar ControlEnviosCourier.API con el perfil https y abrir Swagger para utilizar los controladores.
+## Documentos
+
+- [Requerimientos](Documentacion/Requerimientos.pdf)
+- [Diseño y POO](Documentacion/Diseno.pdf)
+- [Presentación](Documentacion/Presentacion.pdf)
+- [Presentación en Canva](https://www.canva.com/d/tAmTx8RyfMnMLYE)

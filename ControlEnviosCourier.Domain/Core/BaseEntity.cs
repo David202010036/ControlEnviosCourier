@@ -1,7 +1,8 @@
 namespace ControlEnviosCourier.Domain.Core
 {
-    public class BaseEntity
+    public abstract class BaseEntity
     {
         public int Id { get; set; }
+        public abstract string ObtenerReferencia();
     }
 }

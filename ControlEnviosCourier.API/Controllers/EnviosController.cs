@@ -1,6 +1,6 @@
 using ControlEnviosCourier.Application.Dtos;
 using ControlEnviosCourier.Application.Models;
-using ControlEnviosCourier.Application.Services;
+using ControlEnviosCourier.Application.Contract;
 using Microsoft.AspNetCore.Mvc;
 
 namespace ControlEnviosCourier.API.Controllers
@@ -9,11 +9,25 @@ namespace ControlEnviosCourier.API.Controllers
     [Route("api/[controller]")]
     public class EnviosController : ControllerBase
     {
-        private readonly EnvioService service;
+        private readonly IEnvioService service;
 
-        public EnviosController(EnvioService service)
+        public EnviosController(IEnvioService service)
         {
             this.service = service;
+        }
+
+        [HttpGet("seguimiento/{codigo}")]
+        public ActionResult<ServiceResult<SeguimientoDto>> Seguimiento(string codigo)
+        {
+            var result = service.ObtenerSeguimiento(codigo);
+            return StatusCode(result.StatusCode, result);
+        }
+
+        [HttpGet("cotizacion")]
+        public ActionResult<ServiceResult<decimal>> Cotizar([FromQuery] decimal peso, [FromQuery] decimal? recargo)
+        {
+            var result = service.Cotizar(peso, recargo);
+            return StatusCode(result.StatusCode, result);
         }
 
         [HttpGet]
