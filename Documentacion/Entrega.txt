@@ -1,22 +1,12 @@
 Asunto: Proyecto final - Ruta Clara - David Isaac Vásquez Somon
 
-Nombre del proyecto: Ruta Clara
+Proyecto: Ruta Clara
 
-Descripción: Sistema web de gestión de envíos para courier que permite administrar clientes, paquetes, estados y envíos mediante una API y una base de datos SQL Server.
+Descripción: Sistema web para gestionar clientes, paquetes, estados y envíos de un courier mediante una API en ASP.NET Core.
 
-Requerimientos funcionales:
-- Administrar clientes con datos de contacto y cédula única.
-- Administrar paquetes con peso y cliente asociado.
-- Administrar estados y envíos con tarifa, fechas y código de seguimiento.
-- Calcular una cotización por peso y recargo.
-- Consultar el estado actual de un envío mediante su código.
-- Validar los datos y proteger los registros relacionados.
+Requerimientos funcionales: registrar, consultar, actualizar y eliminar clientes, paquetes, estados y envíos; cotizar por peso; consultar el seguimiento; validar los datos y proteger sus relaciones.
 
-Requerimientos no funcionales:
-- Persistencia en SQL Server.
-- Separación en capas Web, API, Application, Domain e Infrastructure.
-- Frontend y API en procesos separados, comunicados mediante HTTP y JSON.
-- Interfaz adaptable a escritorio y móvil, con búsquedas y mensajes de validación.
+Requerimientos no funcionales: persistencia en SQL Server, separación por capas, frontend y API ejecutados por separado con comunicación HTTP y JSON, e interfaz adaptable a escritorio y móvil.
 
 Documento de requerimientos:
 https://github.com/David202010036/ControlEnviosCourier/blob/proyecto-final/Documentacion/Requerimientos.pdf
